@@ -1,12 +1,11 @@
-# 🌌 Shri Harsan M - Space-Themed Portfolio
+# 🌤️ Shri Harsan M — Portfolio
 
-A stunning, interactive portfolio website featuring a **realistic Milky Way background**, **rotating Earth with Saturn-style rings**, and beautiful **3D visualizations** powered by Three.js.
+A warm, editorial-style portfolio with a VS Code-inspired file-explorer sidebar, a hand-built cloud sky background, and a day/night toggle — all in a single dependency-free HTML file.
 
 [![Portfolio Live](https://img.shields.io/badge/Portfolio-Live-brightgreen)](https://shriharsan64k.github.io)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Three.js](https://img.shields.io/badge/Three.js-000000?logo=three.js&logoColor=white)](https://threejs.org/)
 
 **🔗 Live Site:** [https://shriharsan64k.github.io](https://shriharsan64k.github.io)
 
@@ -15,23 +14,23 @@ A stunning, interactive portfolio website featuring a **realistic Milky Way back
 ## ✨ Features
 
 ### 🎨 Visual Design
-
-- **Realistic Milky Way backgrounds** in hero and contact sections
-- **Rotating Earth with Saturn-style rings** (6,600+ particles)
-- **45,000+ stars** with natural color variations
-- **Twinkling starfield** animations
-- **Custom GLSL shaders** for Earth day/night effect
-- **Smooth animations** at 60 FPS
+- **Sidebar file-explorer navigation** — VS Code-style tree (`home.jsx`, `about.md`, `projects/*.jsx`, etc.) that scrolls to and highlights each section
+- **Hand-built cloud sky** — layered, irregular cumulus clouds (randomly generated from overlapping soft gradients, never the same twice) with wandering dust-mote particles and a few drifting bird doodles
+- **Day/night toggle** (☀️ / 🌙 in the hero) — flips the entire site to a dark theme: sidebar, cards, text, and a moonlit sky with twinkling stars, not just the hero
+- **Soft sun-glow** in the hero for a warm, sunlit feel during the day
+- **Custom cursor** — a small dot with a trailing ring that expands over links, cards, and buttons
+- **Subtle film-grain overlay** across the whole page for an editorial, non-flat feel
 
 ### 🛠️ Technical Features
-
-- ✅ Fully responsive (mobile to 4K)
-- ✅ Three.js WebGL 3D graphics
-- ✅ AJAX contact form (no page reload)
-- ✅ Beautiful gold success notifications
-- ✅ Custom cursor effects
-- ✅ GPU-accelerated animations
-- ✅ Vanilla JavaScript (no frameworks)
+- ✅ Fully responsive (mobile → desktop), sidebar collapses to a toggle menu on small screens
+- ✅ Zero build step, zero dependencies — a single self-contained `index.html`
+- ✅ AJAX contact form via FormSubmit (stays on page, inline success/error message)
+- ✅ Two-row auto-scrolling skill marquee with real technology logos
+- ✅ 8-project showcase: one flagship featured card + a responsive grid for the rest
+- ✅ Alternating left/right experience timeline with a line that fills in as you scroll
+- ✅ Tiered achievements (Wins / Finalist / Runner-up / Leadership) and a uniform certifications grid
+- ✅ Downloadable résumé button, always visible in the sidebar
+- ✅ Respects `prefers-reduced-motion` — animations disable gracefully
 
 ---
 
@@ -40,26 +39,23 @@ A stunning, interactive portfolio website featuring a **realistic Milky Way back
 ### **Updates will reflect at:** https://shriharsan64k.github.io
 
 ### **Method 1: GitHub Website** (Easiest)
-
 1. Go to: https://github.com/ShriHarsan64K/ShriHarsan64K.github.io
-2. Click on `index.html` → Click ✏️ pencil icon
-3. Delete all content, paste new version
-4. Scroll down → Click **Commit changes**
-5. Do the same for `README.md`
-6. Wait 1-2 minutes → Hard refresh your site
+2. Click on `index.html` → click the ✏️ pencil icon
+3. Select all, delete, paste in the new version
+4. Scroll down → click **Commit changes**
+5. Wait 1–2 minutes → hard refresh your site (Ctrl+Shift+R / Cmd+Shift+R) since GitHub Pages caches aggressively
 
 ### **Method 2: Git Command Line**
-
 ```bash
 # Clone your repo
 git clone https://github.com/ShriHarsan64K/ShriHarsan64K.github.io.git
 cd ShriHarsan64K.github.io
 
-# Replace files (copy new index.html, README.md here)
+# Replace index.html (and Shri_Harsan_Resume.pdf if updating your résumé)
 
 # Commit and push
 git add .
-git commit -m "Update to space-themed portfolio"
+git commit -m "Update portfolio"
 git push origin main
 
 # Wait 1-2 minutes for GitHub Pages to rebuild
@@ -67,83 +63,75 @@ git push origin main
 
 ### **Check Deployment Status:**
 https://github.com/ShriHarsan64K/ShriHarsan64K.github.io/actions
+✅ Green checkmark = deployed successfully.
 
-✅ Green checkmark = Deployed successfully!
+**Important:** the résumé button in the sidebar links to `Shri_Harsan_Resume.pdf` by filename — keep that file in the repo root alongside `index.html`, and keep the filename exact if you ever replace it.
 
 ---
 
 ## 📧 Contact Form Setup
 
-**Important:** Form requires web server to work!
+**Important:** the form only works once the site is actually hosted (won't send from a local file).
 
 ### First-Time Setup (ONE TIME):
-1. Upload to GitHub Pages (done! ✅)
-2. Visit: https://shriharsan64k.github.io
-3. Submit a test message via contact form
-4. Check email: **shriharsang@gmail.com**
-5. Click verification link from FormSubmit
-6. Done! Future messages arrive instantly
+1. Visit: https://shriharsan64k.github.io
+2. Submit a test message via the contact form
+3. Check your email: **shriharsang@gmail.com**
+4. Click the verification link from FormSubmit
+5. Done — future messages arrive directly in your inbox
 
-**Features:**
-- AJAX submission (stays on page)
-- Gold success notification
-- Auto-reset form
-- Direct to your Gmail
+**Behavior:**
+- Submits via `fetch`, so the page never reloads or redirects
+- Shows an inline "message sent" confirmation (or a clear error if something fails)
+- Resets the form automatically after a successful send
 
 ---
 
 ## 📱 Responsive Design
 
-| Device | Resolution | Status |
-|--------|-----------|--------|
-| Mobile | 375px+ | ✅ |
-| Tablet | 768px+ | ✅ |
-| Laptop | 1366px+ | ✅ |
-| Desktop | 1920px+ | ✅ |
-| 4K | 2560px+ | ✅ |
+| Device  | Resolution | Status |
+| ------- | ---------- | ------ |
+| Mobile  | 375px+     | ✅      |
+| Tablet  | 768px+     | ✅      |
+| Laptop  | 1366px+    | ✅      |
+| Desktop | 1920px+    | ✅      |
 
 ---
 
 ## 🎨 Customization
 
-### Change Email:
-Line ~458: Replace `shriharsang@gmail.com` with your email
+### Change email:
+Search for `shriharsang@gmail.com` — it appears in the contact form's action URL and the mailto link.
 
-### Change Colors:
-Line ~12: Edit CSS variables
-```css
---gold: #c9a96e;  /* Your primary color */
-```
+### Change colors:
+Near the top of the `<style>` block, inside `:root` — e.g. `--navy`, `--purple`, `--red`, `--green`, `--cream`. There's a matching `body.night-mode { ... }` block just below it for the dark theme.
 
-### Update Info:
-- Line ~250: Name and title
-- Line ~480: Social links
+### Update content:
+- **Name / tagline / stats:** inside `<header class="hero">`
+- **About text:** inside `<section id="about">`
+- **Experience:** inside `<section id="experience">` — each role is a `.tl-row`
+- **Projects:** the `projects` array near the bottom `<script>` — edit title, description, stats, tags, and GitHub links there; the page renders itself from that array
+- **Achievements / certifications:** inside their respective `<section>` blocks
+- **Social links:** inside `<section id="contact">`
 
 ---
 
 ## 🛠️ Technologies
-
-- **HTML5** + **CSS3** + **JavaScript ES6**
-- **Three.js r128** - 3D graphics
-- **FormSubmit** - Contact form backend
-- **GitHub Pages** - Free hosting
+- **HTML5** + **CSS3** + **JavaScript** (vanilla, no frameworks, no build step)
+- **Google Fonts** — Fraunces, Work Sans, IBM Plex Mono
+- **FormSubmit** — contact form backend
+- **GitHub Pages** — free hosting
 
 ---
 
 ## 📄 License
-
-MIT License - See LICENSE file
+MIT License — see LICENSE file.
 
 ---
 
 ## 📞 Contact
-
 - **Email:** shriharsang@gmail.com
 - **GitHub:** [@ShriHarsan64K](https://github.com/ShriHarsan64K)
+- **LinkedIn:** [shriharsan](https://linkedin.com/in/shriharsan)
+- **LeetCode:** [KptbBoLr4X](https://leetcode.com/KptbBoLr4X)
 - **Portfolio:** [https://shriharsan64k.github.io](https://shriharsan64k.github.io)
-
----
-
-**Built with ❤️ and cosmic energy 🌌**
-
-*Last Updated: January 2025*

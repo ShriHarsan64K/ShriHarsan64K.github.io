@@ -23,13 +23,14 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000; --fg:#fff; --mut:#8a8a8a; --dim:#4a4a4a; --line:#ffffff1f; --line2:#ffffff40;
+  --bg:#000; --fg:#fff; --mut:#8a8a8a; --dim:#767676; --line:#ffffff1f; --line2:#ffffff40;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --bar:64px; --pad:max(clamp(20px,5vw,72px),env(safe-area-inset-left),env(safe-area-inset-right));
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);scrollbar-color:#fff #000;scrollbar-width:thin}
+.ic{width:1em;height:1em;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:square}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
   background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
@@ -40,12 +41,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono)}
 .wrap{padding-inline:var(--pad);max-width:clamp(1400px,82vw,1840px);margin-inline:auto}
 section{position:relative}
-.eyebrow{font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;gap:12px;align-items:center}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--mut)}
-h2.big{font:700 clamp(44px,7vw,108px)/.95 var(--sans);letter-spacing:-.045em;margin-top:18px}
+h2.big{font:700 clamp(44px,7vw,96px)/.98 var(--sans);letter-spacing:-.04em}
 h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
-.rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
 
 /* top bar */
 .bar{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:80;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:var(--pad);
@@ -83,9 +80,9 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .role{font:400 clamp(13px,1.5vw,17px) var(--mono);color:var(--mut);min-height:1.8em}
 .role .t{color:#fff}
 .role .c{display:inline-block;width:.6em;height:1.1em;background:#fff;vertical-align:-.2em;margin-left:2px;animation:blink 1s steps(1) infinite}
-.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,80px);margin-top:44px;flex-wrap:wrap}
-.stats div{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.stats strong{display:block;font:700 clamp(28px,3.4vw,44px)/1.1 var(--sans);letter-spacing:-.03em;color:#fff;text-transform:none}
+.facts{margin-top:40px;font:400 clamp(12px,1.1vw,14px)/1.8 var(--mono);color:var(--mut);font-variant-numeric:tabular-nums}
+.facts b{color:#fff;font-weight:500}
+.facts i{display:inline-block;width:4px;height:4px;background:var(--dim);margin:0 14px;vertical-align:middle}
 .hero-foot{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
 .hero-foot i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -132,7 +129,7 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .cap-grid>div:last-child{border:0}
 .cap-grid>div:hover{background:#0c0c0c}
 .cap-grid .n{font:400 12px var(--mono);color:var(--mut)}
-.cap-grid h3{font:700 26px/1.1 var(--sans);letter-spacing:-.03em;margin:46px 0 12px}
+.cap-grid h3{font:700 26px/1.1 var(--sans);letter-spacing:-.03em;margin:0 0 12px}
 .cap-grid p{color:#a8a8a8;font-size:15px}
 .term{margin-top:28px;border:1px solid var(--line2);background:#030303;font:400 13px/1.7 var(--mono)}
 .term header{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2);align-items:center;color:var(--mut);font-size:11px;letter-spacing:.1em}
@@ -141,8 +138,7 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .term .p{color:#fff}.term .d{color:var(--mut)}
 .marq{overflow:hidden;margin-top:56px;border-block:1px solid var(--line);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq div{display:flex;gap:40px;width:max-content;animation:mq 50s linear infinite;font:500 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c8c8c8}
-.marq div span::before{content:"◆";margin-right:40px;color:var(--dim)}
-.marq.rev div{animation-direction:reverse;color:var(--mut)}
+.marq div span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--dim);margin-right:40px;vertical-align:middle}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(max-width:860px){.cap-grid{grid-template-columns:1fr}.cap-grid>div{border-right:0;border-bottom:1px solid var(--line2)}}
 
@@ -158,23 +154,22 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .pg .face::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px;opacity:.35;mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
 .pg .top{position:relative;display:flex;justify-content:space-between;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .pg .top b{color:#000;background:#fff;padding:2px 8px;font-weight:500}
-.pg .glyph{position:relative;margin:auto;font:300 clamp(60px,9vw,120px)/1 var(--mono);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #ffffffb0}
+.pg .glyph{position:relative;margin:auto;font:300 clamp(44px,6.4vw,84px)/1 var(--mono);letter-spacing:-.04em;text-align:center;font-variant-numeric:tabular-nums;color:transparent;-webkit-text-stroke:1px #ffffffb0}
+.glyph small{display:block;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;-webkit-text-stroke:0;color:var(--mut);margin-top:12px}
 .pg h3{position:relative;font:700 clamp(22px,2.2vw,34px)/1.05 var(--sans);letter-spacing:-.035em}
 .pg .sub{position:relative;font:400 12px var(--mono);color:var(--mut);margin-top:8px}
-.pg .go{position:relative;margin-top:16px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center;opacity:0;transition:.3s}
-.pg.cur .go{opacity:1}
 .ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:30px;font:400 13px var(--mono);color:var(--mut)}
 .ctl button{border:1px solid var(--line2);width:44px;height:44px;transition:.2s}
 .ctl button:hover{background:#fff;color:#000}
 .ctl .cnt{min-width:90px;text-align:center;color:#fff;letter-spacing:.1em}
 .hint{text-align:center;font:400 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:18px}
-.modal{position:fixed;inset:0;z-index:100;background:#000d;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
-.modal.open{opacity:1;pointer-events:auto}
-.sheet{width:min(860px,100%);max-height:90svh;overflow:auto;border:1px solid #ffffff80;background:#000;padding:clamp(24px,4vw,48px);transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.modal.open .sheet{transform:none}
-.sheet h3{font:700 clamp(30px,4.4vw,56px)/1 var(--sans);letter-spacing:-.04em;margin:14px 0 6px}
-.sheet .sub{font:400 13px var(--mono);color:var(--mut)}
-.sheet p{color:#cfcfcf;margin-top:20px;font-size:17px}
+.detail h3{font:700 clamp(30px,4.4vw,56px)/1 var(--sans);letter-spacing:-.04em;margin:14px 0 6px}
+.detail .sub{font:400 13px var(--mono);color:var(--mut)}
+.detail p{color:#cfcfcf;margin-top:20px;font-size:17px}
+.detail{margin-top:36px;border:1px solid var(--line2);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,4vw,64px);align-items:start}
+.detail h3{margin-top:0}
+.detail .mstats{margin-top:0}
+@media(max-width:860px){.detail{grid-template-columns:1fr}.detail .mstats{margin-top:6px}}
 .mstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line2);margin-top:28px}
 .mstats div{padding:18px;border-right:1px solid var(--line2);font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .mstats div:last-child{border:0}
@@ -208,7 +203,7 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 
 /* contact */
 .contact{padding:clamp(100px,16svh,190px) 0 40px;text-align:center;overflow:hidden}
-.contact h2{font:700 clamp(48px,10vw,160px)/.92 var(--sans);letter-spacing:-.055em;margin-top:22px}
+.contact h2{font:700 clamp(48px,10vw,96px)/.98 var(--sans);letter-spacing:-.04em}
 .contact h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .contact p.l{color:var(--mut);margin:26px auto 0;max-width:42ch}
 .sig{width:min(380px,70vw);margin:44px auto 0;display:block}
@@ -228,7 +223,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 @media(max-height:520px) and (orientation:landscape){.hero-inner{padding-block:84px 70px}.hero-foot{display:none}.proj{padding-top:80px}}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none;filter:none}
   .sig path{stroke-dashoffset:0}
 }
 </style>
@@ -246,7 +240,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
     <a href="#wins" data-s="wins">Wins</a>
     <a href="#contact" data-s="contact">Contact</a>
   </nav>
-  <a class="cv" href="Shri_Harsan_Resume.pdf" download>Résumé ↓</a>
+  <a class="cv" href="Shri_Harsan_Resume.pdf" download>Résumé <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5"/></svg></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 </header>
 
@@ -259,12 +253,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
     <h1 class="sr">Shri Harsan M</h1>
     <canvas id="nameCanvas" aria-hidden="true" title="click to drop again"></canvas>
     <p class="role" id="role"><span class="t"></span><span class="c"></span></p>
-    <div class="stats">
-      <div><strong data-n="15" data-suf="+">0</strong>Hackathons</div>
-      <div><strong>₹50K</strong>Prize won</div>
-      <div><strong data-n="8">0</strong>Shipped projects</div>
-      <div><strong data-n="71.6" data-suf="%" data-dec="1">0</strong>IoU · GrOUND</div>
-    </div>
+    <p class="facts"><b>15+</b> hackathons <i></i> <b>₹50K</b> prize <i></i> <b>8</b> shipped projects <i></i> <b>71.6%</b> IoU on GrOUND</p>
   </div>
   <div class="hero-foot"><span>scroll</span><i></i></div>
 </section>
@@ -273,9 +262,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 <section class="journey" id="journey" data-sec>
   <div class="wrap j-grid">
     <div class="j-left">
-      <div class="eyebrow rv">Journey</div>
       <h2 class="big rv">Where<br>I've <em>been</em></h2>
-      <p class="about rv">I trained as a mechanical engineer and moved into <b>data science</b>. I've worked on cyclone models that use physics, <b>computer vision</b>, and <b>LLM agents</b>, and I like seeing a model run inside a real product.</p>
+      <p class="about rv">I trained as a mechanical engineer and moved into <b>data science</b>. I like problems where I train a model on one screen and wire it into a product on the other: cyclone physics, <b>computer vision</b>, <b>LLM agents</b>.</p>
     </div>
     <div class="log rv" id="log" role="list" aria-label="Career history as a commit log"></div>
   </div>
@@ -284,19 +272,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 <!-- CAPABILITIES -->
 <section class="cap" id="capabilities" data-sec>
   <div class="wrap">
-    <div class="eyebrow rv">Stack</div>
     <h2 class="big rv">What I <em>work on</em></h2>
     <div class="cap-grid rv">
-      <div><span class="n">01</span><h3>Computer Vision</h3><p>Finding objects without training labels, YOLOv8 and ByteTrack tracking, DINOv3 features, and Grad-CAM to see what a model looks at.</p></div>
-      <div><span class="n">02</span><h3>Physics-ML &amp; Data Science</h3><p>Neural networks that obey Navier-Stokes, CNN-LSTM on light curves, and ablations to find out why something fails.</p></div>
-      <div><span class="n">03</span><h3>LLM Agents &amp; Full-stack</h3><p>Multi-agent systems, RAG pipelines and an offline LLM on an NPU, shipped as React, Flask and Streamlit apps.</p></div>
+      <div><h3>Computer Vision</h3><p>Finding objects without training labels, YOLOv8 and ByteTrack tracking, DINOv3 features, and Grad-CAM to see what a model looks at.</p></div>
+      <div><h3>Physics-ML &amp; Data Science</h3><p>Neural networks that obey Navier-Stokes, CNN-LSTM on light curves, and ablations to find out why something fails.</p></div>
+      <div><h3>LLM Agents &amp; Full-stack</h3><p>Multi-agent systems, RAG pipelines and an offline LLM on an NPU, shipped as React, Flask and Streamlit apps.</p></div>
     </div>
     <div class="term rv" role="img" aria-label="Animated terminal showing a model training and shipping">
       <header><i></i><i></i><i></i>&nbsp; harsan@lab: ~/ground</header>
       <pre id="term"></pre>
     </div>
     <div class="marq rv" aria-label="Skills"><div id="m1"></div></div>
-    <div class="marq rev rv" style="margin-top:0;border-top:0" aria-hidden="true"><div id="m2"></div></div>
   </div>
 </section>
 
@@ -304,23 +290,23 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 <section class="proj" id="projects" data-sec>
   <div class="wrap">
     <div class="proj-head">
-      <div><div class="eyebrow rv">Projects</div><h2 class="big rv">Things I <em>built</em></h2></div>
+      <div><h2 class="big rv">Things I <em>built</em></h2></div>
       <p class="rv">Eight projects, from hackathon wins to a cyclone model that uses physics. Drag, swipe or use the arrow keys.</p>
     </div>
   </div>
   <div class="stage" id="stage" role="listbox" aria-label="Projects carousel" tabindex="0"></div>
   <div class="ctl">
-    <button id="prev" aria-label="Previous project">←</button>
+    <button id="prev" aria-label="Previous project"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5"/></svg></button>
     <span class="cnt" id="cnt">01 / 08</span>
-    <button id="next" aria-label="Next project">→</button>
+    <button id="next" aria-label="Next project"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5"/></svg></button>
   </div>
-  <div class="hint">drag · click to open</div>
+  <div class="hint">drag or swipe</div>
+  <div class="wrap"><article class="detail" id="detail" aria-live="polite"></article></div>
 </section>
 
 <!-- WINS -->
 <section class="res" id="wins" data-sec>
   <div class="wrap">
-    <div class="eyebrow rv">Awards</div>
     <h2 class="big rv">Wins &amp; <em>certificates</em></h2>
     <div class="two">
       <div class="rv">
@@ -343,17 +329,16 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 <!-- CONTACT -->
 <section class="contact" id="contact" data-sec>
   <div class="wrap">
-    <div class="eyebrow rv" style="justify-content:center">Contact</div>
     <h2 class="rv">Say<br><em>hello.</em></h2>
-    <p class="l rv">I'm open to research collaborations, internships and interesting problems. Email is the fastest way to reach me.</p>
+    <p class="l rv">I'm open to research collaborations, internships and good problems to solve. Email is the fastest way to reach me.</p>
     <svg class="sig rv" viewBox="0 0 380 110" aria-hidden="true">
       <path pathLength="1" d="M20 70 C 40 20, 70 10, 60 50 S 40 95, 80 60 S 105 30, 112 62 C 118 88, 150 40, 160 58 S 190 80, 210 40 C 215 25, 230 30, 228 55 S 250 85, 275 52 C 290 30, 300 40, 296 62 S 320 80, 360 38"/>
     </svg>
     <div class="links rv">
-      <a href="mailto:shriharsang@gmail.com">Email <span>↗</span></a>
-      <a href="https://github.com/ShriHarsan64K" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-      <a href="https://linkedin.com/in/shriharsan" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-      <a href="https://leetcode.com/KptbBoLr4X" target="_blank" rel="noopener">LeetCode <span>↗</span></a>
+      <a href="mailto:shriharsang@gmail.com">Email <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="https://github.com/ShriHarsan64K" target="_blank" rel="noopener">GitHub <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="https://linkedin.com/in/shriharsan" target="_blank" rel="noopener">LinkedIn <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+      <a href="https://leetcode.com/KptbBoLr4X" target="_blank" rel="noopener">LeetCode <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
     </div>
     <footer><span>© 2026 Shri Harsan M</span><span>Chennai, India</span><span>Plain HTML, CSS and JS</span></footer>
   </div>
@@ -361,7 +346,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
 </main>
 
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet" id="sheet"></div></div>
 
 <script>
 'use strict';
@@ -379,14 +363,14 @@ const jobs=[
  {w:'Jun 2022',t:'Top Engineers, Chennai',r:'AI Intern',b:['Built ML models integrated with IoT sensors for industrial automation.','Implemented real-time analysis workflows for smart manufacturing systems.'],c:['IoT','ML']}
 ];
 const projects=[
- {g:'OS',t:'CampusOS',sub:'1st Place · StudAI · ₹50,000 · 2026',st:'Winner',d:'Autonomous multi-agent campus assistant handling event registration, grievance filing, and research retrieval end-to-end — taken from a 76/100 review score to 1st place.',s:[['91.4%','Intent accuracy'],['85%','Faster completion'],['<3s','Per interaction']],tags:['Multi-Agent Systems','RAG','Python'],l:'https://github.com/ShriHarsan64K/Campus_OS'},
- {g:'{}',t:'AI Code Reviewer',sub:'Top 10 · Schneider · 2025',st:'Top 10',d:'Dual-AI (GPT-4 + Gemini) RAG code review engine analyzing code against 558 Schneider Electric standards, shipped as a VSCode extension with automated compliance reports.',s:[['91%','Quality gain'],['7','Languages'],['99.9%','Faster review']],tags:['RAG','GPT-4','VSCode'],l:'https://github.com/ShriHarsan64K/Schneider-AI-Code-Reviewer'},
- {g:'≈',t:'Marine Biodiversity',sub:'M.Tech Thesis · 2025',st:'95.1% mAP',d:'Real-time underwater detection & tracking (YOLOv8 + ByteTrack) feeding an automated Marine Health Index, cutting survey time by 80%.',s:[['95.1%','mAP@0.5'],['59.3','FPS'],['93.8%','Precision']],tags:['YOLOv8','ByteTrack'],l:'https://github.com/ShriHarsan64K'},
- {g:'◎',t:'Exoplanet Transit Detection',sub:'NASA Kepler Dataset · 2025',st:'0.779 AUC',d:'Hybrid CNN-LSTM tested across a 4-level SNR noise framework, then opened up with Grad-CAM to see what the model actually reads.',s:[['0.779','ROC-AUC'],['6,916','Light curves'],['4','Noise levels']],tags:['CNN-LSTM','Grad-CAM'],l:'https://github.com/ShriHarsan64K'},
- {g:'∇',t:'Cyclone-PINN',sub:'Physics-Informed Neural Network · 2026',st:'R² ≈ 0.88',d:'Reconstructs tropical cyclone wind fields from sparse ERA5 data using only 20% of observations, improving trajectory prediction 15% over pure ML via Navier-Stokes integration.',s:[['0.88','R² (U-wind)'],['20%','Data used'],['100+','Cyclones tested']],tags:['PyTorch','Physics-ML','ERA5'],l:'https://github.com/ShriHarsan64K/Cyclone-PINN'},
- {g:'◈',t:'ResearchMind',sub:'AMD Slingshot 2026',st:'100% Offline',d:'Offline AI research assistant running on AMD Ryzen AI NPU — analyzes PDFs and extracts insights in under 60 seconds using LLaMA 3, zero cloud dependency.',s:[['<60s','Per PDF'],['0','API keys needed'],['1.5M+','Students targeted']],tags:['LLaMA 3','ChromaDB','Streamlit'],l:'https://github.com/ShriHarsan64K/ResearchMind'},
- {g:'⌁',t:'NetFault AI',sub:'Top 5 · TANFINET · 2026',st:'Top 5',d:'AI-powered network fault isolation for BharatNet, analyzing a 106-node topology in real-time with NLP + anomaly detection and live digital-twin fault injection testing.',s:[['<60s','Fault detection'],['106','Nodes analyzed'],['99','Villages mapped']],tags:['distilBERT','NetworkX','Streamlit'],l:'https://github.com/ShriHarsan64K/NetFault-AI'},
- {g:'%',t:'AgentReady Score',sub:'SAP × Great Lakes Hackathon 2026',st:'Live Scoring',d:'Real-time scoring tool measuring how well e-commerce platforms are optimized for AI shopping agents — structured data, API access, and semantic search readiness.',s:[['3','Scoring dimensions'],['Live','API integration']],tags:['Streamlit','API Integration','Agents'],l:'https://github.com/ShriHarsan64K/AgentReady-Score'}
+ {t:'CampusOS',sub:'1st Place · StudAI · ₹50,000 · 2026',st:'Winner',d:'Autonomous multi-agent campus assistant handling event registration, grievance filing, and research retrieval end-to-end — taken from a 76/100 review score to 1st place.',s:[['91.4%','Intent accuracy'],['85%','Faster completion'],['<3s','Per interaction']],tags:['Multi-Agent Systems','RAG','Python'],l:'https://github.com/ShriHarsan64K/Campus_OS'},
+ {t:'AI Code Reviewer',sub:'Top 10 · Schneider · 2025',st:'Top 10',d:'Dual-AI (GPT-4 + Gemini) RAG code review engine analyzing code against 558 Schneider Electric standards, shipped as a VSCode extension with automated compliance reports.',s:[['91%','Quality gain'],['7','Languages'],['99.9%','Faster review']],tags:['RAG','GPT-4','VSCode'],l:'https://github.com/ShriHarsan64K/Schneider-AI-Code-Reviewer'},
+ {t:'Marine Biodiversity',sub:'M.Tech Thesis · 2025',st:'95.1% mAP',d:'Real-time underwater detection & tracking (YOLOv8 + ByteTrack) feeding an automated Marine Health Index, cutting survey time by 80%.',s:[['95.1%','mAP@0.5'],['59.3','FPS'],['93.8%','Precision']],tags:['YOLOv8','ByteTrack'],l:'https://github.com/ShriHarsan64K'},
+ {t:'Exoplanet Transit Detection',sub:'NASA Kepler Dataset · 2025',st:'0.779 AUC',d:'Hybrid CNN-LSTM tested across a 4-level SNR noise framework, then opened up with Grad-CAM to see what the model actually reads.',s:[['0.779','ROC-AUC'],['6,916','Light curves'],['4','Noise levels']],tags:['CNN-LSTM','Grad-CAM'],l:'https://github.com/ShriHarsan64K'},
+ {t:'Cyclone-PINN',sub:'Physics-Informed Neural Network · 2026',st:'R² ≈ 0.88',d:'Reconstructs tropical cyclone wind fields from sparse ERA5 data using only 20% of observations, improving trajectory prediction 15% over pure ML via Navier-Stokes integration.',s:[['0.88','R² (U-wind)'],['20%','Data used'],['100+','Cyclones tested']],tags:['PyTorch','Physics-ML','ERA5'],l:'https://github.com/ShriHarsan64K/Cyclone-PINN'},
+ {t:'ResearchMind',sub:'AMD Slingshot 2026',st:'100% Offline',d:'Offline AI research assistant running on AMD Ryzen AI NPU — analyzes PDFs and extracts insights in under 60 seconds using LLaMA 3, zero cloud dependency.',s:[['<60s','Per PDF'],['0','API keys needed'],['1.5M+','Students targeted']],tags:['LLaMA 3','ChromaDB','Streamlit'],l:'https://github.com/ShriHarsan64K/ResearchMind'},
+ {t:'NetFault AI',sub:'Top 5 · TANFINET · 2026',st:'Top 5',d:'AI-powered network fault isolation for BharatNet, analyzing a 106-node topology in real-time with NLP + anomaly detection and live digital-twin fault injection testing.',s:[['<60s','Fault detection'],['106','Nodes analyzed'],['99','Villages mapped']],tags:['distilBERT','NetworkX','Streamlit'],l:'https://github.com/ShriHarsan64K/NetFault-AI'},
+ {t:'AgentReady Score',sub:'SAP × Great Lakes Hackathon 2026',st:'Live Scoring',d:'Real-time scoring tool measuring how well e-commerce platforms are optimized for AI shopping agents — structured data, API access, and semantic search readiness.',s:[['3','Scoring dimensions'],['Live','API integration']],tags:['Streamlit','API Integration','Agents'],l:'https://github.com/ShriHarsan64K/AgentReady-Score'}
 ];
 const wins=[['1st','StudAI Hackathon','₹50,000 · 2026'],['1st','SAE India Paper Presentation','2023'],['Top 5','TANFINET Hackathon','2026 · Finalist'],['Top 10','Schneider Electric Hackathon','2025'],['2nd','National Technical Design, SRM','2025'],['3rd','FAME Paper Presentation','2024'],['Lead','Head of Events, FAME Society','10+ events · 200+ participants'],['Partner','Perplexity Campus Partner','SRM Chennai']];
 const certs=[['Cloud Practitioner','AWS'],['AI Practitioner','AWS'],['ML Foundations','AWS Academy'],['ML for NLP','AWS Academy'],['Generative AI Foundations','AWS Academy'],['AI Agents Intensive','Google & Kaggle'],['Crash Course on Python','Google'],['Python for Data Science, AI & Dev','IBM'],['Fundamentals of AI','IIT NPTEL'],['EDA for Machine Learning','Coursera'],['MySQL','Coursera']];
@@ -405,12 +389,6 @@ navA.forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open'
 /* ---------- reveal + counters ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
-$$('[data-n]').forEach(el=>{
-  const to=+el.dataset.n,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',t0=performance.now();
-  const f=t=>{const k=reduce?1:Math.min(1,(t-t0)/1600),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)};
-  requestAnimationFrame(f);
-});
-
 /* ---------- hero: falling balls → name ---------- */
 (function(){
   const c=$('#nameCanvas'),x=c.getContext('2d');let P=[],W,H,dpr,m={x:-999,y:-999},t0=0,last=0,running=false,onscreen=true,R=2.3;
@@ -503,17 +481,18 @@ $$('[data-n]').forEach(el=>{
   if(reduce){out.innerHTML=lines.map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join('\n');return}
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;type();o.disconnect()}}).observe(out);
   const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');
-  $('#m1').innerHTML=row+row;$('#m2').innerHTML=row+row;
+  $('#m1').innerHTML=row+row;
 })();
-if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').innerHTML=row;$('#m2').innerHTML=row}
+if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').innerHTML=row}
 
 /* ---------- projects: draggable 3D carousel ---------- */
 (function(){
-  const st=$('#stage'),N=projects.length;let pos=0,target=0,drag=null,moved=0,raf=0;
+  const det=$('#detail'),UR='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+  const st=$('#stage'),N=projects.length;let shown=-1,pos=0,target=0,drag=null,moved=0,raf=0;
   st.innerHTML=projects.map((p,i)=>`<button class="pg" role="option" data-i="${i}" aria-label="${esc(p.t)}"><div class="face">
     <div class="top"><span>${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}</span><b>${esc(p.st)}</b></div>
-    <div class="glyph" aria-hidden="true">${esc(p.g)}</div>
-    <h3>${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div><span class="go">Open file →</span></div></button>`).join('');
+    <div class="glyph" aria-hidden="true">${esc(p.s[0][0])}<small>${esc(p.s[0][1])}</small></div>
+    <h3>${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div></div></button>`).join('');
   const pgs=$$('.pg',st);
   function render(){
     const gap=Math.min(innerWidth*.3,400),cur=Math.round(pos);
@@ -523,6 +502,7 @@ if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').i
       e.style.opacity=Math.max(0,1-a*.28);e.style.zIndex=100-Math.round(a*10);e.style.pointerEvents=a>2.6?'none':'auto';
       e.classList.toggle('cur',i===cur);e.setAttribute('aria-selected',i===cur);
     });
+    if(cur!==shown){shown=cur;detail(cur)}
     $('#cnt').textContent=`${String(cur+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
   }
   function loop(){
@@ -539,27 +519,22 @@ if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').i
   addEventListener('pointerup',()=>{if(!drag)return;drag=null;st.classList.remove('drag');go(target)});
   st.addEventListener('click',e=>{
     const b=e.target.closest('.pg');if(!b||moved>6)return;
-    const i=+b.dataset.i;if(i===Math.round(target))open(i);else go(i);
+    go(+b.dataset.i);
   });
   st.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight')go(target+1);else if(e.key==='ArrowLeft')go(target-1);
-    else if(e.key==='Enter')open(Math.round(target));else return;e.preventDefault();
+    else return;e.preventDefault();
   });
   $('#prev').onclick=()=>go(target-1);$('#next').onclick=()=>go(target+1);
   addEventListener('resize',render);render();
 
-  const modal=$('#modal'),sheet=$('#sheet');let lastFocus;
-  function open(i){
-    const p=projects[i];lastFocus=document.activeElement;
-    sheet.innerHTML=`<div class="eyebrow">${String(i+1).padStart(2,'0')} · ${esc(p.st)}</div><h3 id="mt">${esc(p.t)}</h3><div class="sub">${esc(p.sub)}</div><p>${esc(p.d)}</p>
-      <div class="mstats">${p.s.map(([v,l])=>`<div><strong>${esc(v)}</strong>${esc(l)}</div>`).join('')}</div>
+  function detail(i){
+    const p=projects[i];
+    det.innerHTML=`<div><div class="sub">${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} · ${esc(p.sub)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
       <div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      <div class="mact"><a class="btn f" href="${esc(p.l)}" target="_blank" rel="noopener">View source ↗</a><button class="btn" id="mc">Close ✕</button></div>`;
-    modal.classList.add('open');document.body.style.overflow='hidden';$('#mc').focus();$('#mc').onclick=close;
+      <div class="mact"><a class="btn f" href="${esc(p.l)}" target="_blank" rel="noopener">View source ${UR}</a></div></div>
+      <div class="mstats">${p.s.map(([v,l])=>`<div><strong>${esc(v)}</strong>${esc(l)}</div>`).join('')}</div>`;
   }
-  function close(){modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
-  modal.addEventListener('click',e=>{if(e.target===modal)close()});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 })();
 
 /* ---------- wins, certs, quotes ---------- */

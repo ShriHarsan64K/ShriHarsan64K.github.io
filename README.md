@@ -1,6 +1,6 @@
 # 🌤️ Shri Harsan M — Portfolio
 
-A warm, editorial-style portfolio with a VS Code-inspired file-explorer sidebar, a hand-built cloud sky background, and a day/night toggle — all in a single dependency-free HTML file.
+A black-and-white, terminal-flavoured portfolio: interactive particle-text hero, scroll-pinned journey, draggable 3D project carousel and an animated terminal — all in a single dependency-free HTML file.
 
 [![Portfolio Live](https://img.shields.io/badge/Portfolio-Live-brightgreen)](https://shriharsan64k.github.io)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)

@@ -43,6 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono)}
 .wrap{padding-inline:var(--pad);max-width:clamp(1400px,82vw,1840px);margin-inline:auto}
 section{position:relative}
+[data-sec]:focus{outline:none}
 h2.big{font:700 clamp(44px,7vw,96px)/.98 var(--sans);letter-spacing:-.04em}
 h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 
@@ -396,6 +397,14 @@ const upd=()=>{tick=0;prog.style.transform=`scaleX(${scrollY/Math.max(1,document
 addEventListener('scroll',()=>{tick||(tick=requestAnimationFrame(upd))},{passive:true});
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('[data-sec]').forEach(el=>secIO.observe(el));upd();
+/* in-page links scroll without writing #section into the address bar */
+const cleanURL=()=>history.replaceState(null,'',location.pathname+location.search);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+  e.preventDefault();t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true});cleanURL();
+});
+if(location.hash)addEventListener('load',()=>setTimeout(cleanURL,400));   // someone opened /#contact: let the browser scroll, then tidy the URL
 $('#menu').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
 navA.forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
 

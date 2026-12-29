@@ -14,6 +14,7 @@ Live site: https://shriharsan64k.github.io
 - **Projects:** a 3D carousel you can drag, swipe or step through with the arrow keys. The project under the carousel shows the details and a link to the code.
 - **Awards:** hackathon results, certificates and a few quotes I keep.
 - **Contact:** email, GitHub, LinkedIn and LeetCode.
+- **Sound:** off until you turn it on in the top bar. The block-game style effects are synthesised in the browser, so there are no audio files.
 
 It works from 320px phones to 4K screens, respects `prefers-reduced-motion`, and the canvas stops drawing when nothing is moving.
 

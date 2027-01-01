@@ -46,7 +46,7 @@ section{position:relative}
 [data-sec]:focus{outline:none}
 /* headings build in block by block */
 h2.big.rv{opacity:0}
-h2.big.rv.in{opacity:1;animation:build .7s steps(12) both}
+h2.big.rv.in{opacity:1;animation:build .9s cubic-bezier(.22,.7,.2,1) both}
 @keyframes build{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% 0)}}
 /* cursor spotlight on panels */
 .lit{background-image:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),#ffffff14,transparent 70%)!important}
@@ -76,12 +76,9 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 }
 
 .end{justify-self:end;display:flex;gap:10px;align-items:center}
-.snd{display:inline-flex;gap:8px;align-items:center;height:38px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);padding:0 14px;color:var(--mut);white-space:nowrap;transition:color .2s,border-color .2s}
-.snd .w,.snd[aria-pressed="true"] .x{display:none}.snd[aria-pressed="true"]{color:#fff;border-color:#fff}.snd[aria-pressed="true"] .w{display:inline}
 .cv,.menu{height:38px;align-items:center;gap:6px}.cv{display:inline-flex}
 @media(max-width:860px){.cv{display:none}.menu{display:inline-flex}}
-.cv:active,.menu:active,.snd:active,.btn:active,.ctl button:active{transform:translateY(2px)}
-@media(max-width:1100px){.snd span{display:none}.snd{padding:0 12px}}
+.cv:active,.menu:active,.btn:active,.ctl button:active{transform:translateY(2px)}
 
 /* hero */
 .hero{min-height:max(640px,100vh);min-height:max(640px,100svh);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -217,9 +214,10 @@ h2.big em{font-style:normal;color:transparent;-webkit-text-stroke:1px #fff}
 .quote{margin-top:56px;border:1px solid var(--line2);padding:clamp(24px,4vw,56px)}
 .quote p{font:400 clamp(18px,2.2vw,30px)/1.35 var(--sans);letter-spacing:-.02em;max-width:34ch}
 .quote cite{display:block;margin-top:18px;font:400 12px var(--mono);color:var(--mut);font-style:normal;letter-spacing:.1em}
-.quote .qn{display:flex;gap:10px;margin-top:22px}
-.quote .qn button{width:10px;height:10px;border:1px solid #fff;border-radius:50%}
-.quote .qn button.on{background:#fff}
+.quote .qn{display:flex;gap:2px;margin:16px 0 0 -9px}
+.quote .qn button{width:28px;height:28px;display:grid;place-items:center}
+.quote .qn button::after{content:"";width:10px;height:10px;border:1px solid #fff;border-radius:50%;transition:background .25s}
+.quote .qn button.on::after{background:#fff}
 @media(max-width:860px){.two{grid-template-columns:1fr}.row{grid-template-columns:70px 1fr}.row .ry{grid-column:2}}
 
 /* contact */
@@ -249,6 +247,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
   .marq{mask-image:none;-webkit-mask-image:none}.marq div{flex-wrap:wrap;width:auto;justify-content:center;gap:14px 40px}
 }
 </style>
+<noscript><style>h2.big.rv{opacity:1}</style></noscript>
 </head>
 <body>
 <div class="prog" id="prog"></div>
@@ -264,7 +263,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:4
     <a href="#contact" data-s="contact">Contact</a>
   </nav>
   <div class="end">
-  <button class="snd" id="snd" aria-pressed="false" aria-label="Sound effects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="w" d="M11.5 5.5v5M14 4v8"/><path class="x" d="M11 6l4 4M15 6l-4 4"/></svg><span>Sound off</span></button>
   <a class="cv" href="Shri_Harsan_Resume.pdf" download>Résumé <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5"/></svg></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU</button>
   </div>
@@ -410,53 +408,17 @@ const certs=[['Cloud Practitioner','AWS'],['AI Practitioner','AWS'],['ML Foundat
 const quotes=[['The goal is to turn data into information, and information into insight. Every model is a hypothesis; every dataset is a chance to be proven wrong.','Carly Fiorina — former CEO, Hewlett-Packard'],['In the middle of every difficulty lies opportunity. Life is measured by the moments that take our breath away.','Albert Einstein — theoretical physicist'],['It does not matter how slowly you go as long as you do not stop. Our greatest glory is in rising every time we fall.','Confucius — philosopher']];
 const skills=['Python','SQL','TypeScript','PyTorch','TensorFlow','scikit-learn','Pandas','NumPy','Kafka','Flask','React','LangChain','HuggingFace','GPT-4','Gemini','Ollama','NVIDIA','Git','AWS','Snowflake','Databricks','Informatica','IICS','Streamlit','Tableau','Linux','Raspberry Pi','Docker'];
 
-/* ---------- sound: synthesised here (block-game style), one sound per kind of action ---------- */
-const sfx=(function(){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  let ctx,out,noise,on=false,lastPop=0;
-  try{on=localStorage.getItem('sfx')==='1'}catch(e){}
-  function boot(){
-    if(!AC)return;
-    if(!ctx){
-      ctx=new AC();out=ctx.createGain();out.gain.value=.35;out.connect(ctx.destination);
-      noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate);
-      const d=noise.getChannelData(0);let v=0;
-      for(let i=0;i<d.length;i++){if(i%6===0)v=Math.random()*2-1;d[i]=v}      // held samples = crunchy, "pixel" noise
-    }
-    if(ctx.state==='suspended')ctx.resume();
-  }
-  function env(vol,at,dur){const g=ctx.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+dur);g.connect(out);return g}
-  function tone(type,f0,f1,dur,vol,delay=0){
-    const at=ctx.currentTime+delay,o=ctx.createOscillator();o.type=type;
-    o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+dur);
-    o.connect(env(vol,at,dur));o.start(at);o.stop(at+dur+.02);
-  }
-  function hit(kind,freq,dur,vol,delay=0){
-    const at=ctx.currentTime+delay,n=ctx.createBufferSource(),f=ctx.createBiquadFilter();
-    n.buffer=noise;f.type=kind;f.frequency.value=freq;f.Q.value=1.2;
-    n.connect(f);f.connect(env(vol,at,dur));n.start(at,Math.random()*.2);n.stop(at+dur+.02);
-  }
-  const play=fn=>(...a)=>{if(!on||!AC)return;boot();if(ctx)fn(...a)};
-  const api={
-    get on(){return on},
-    set(v){on=v;try{localStorage.setItem('sfx',v?'1':'0')}catch(e){}if(v)boot()},
-    unlock(){if(on)boot()},
-    pop:play(()=>{const t=performance.now();if(t-lastPop<55)return;lastPop=t;const f=280+Math.random()*420;tone('sine',f,f*2.3,.07,.22)}),   // item pickup: balls landing
-    wood:play(()=>{hit('bandpass',1100,.06,.9);tone('square',190,120,.05,.16)}),                                   // button press
-    stone:play(()=>{hit('lowpass',900,.13,1);hit('bandpass',2400,.05,.35,.02)}),                                   // block placed: carousel
-    chest:play(open=>{hit('lowpass',600,.16,.8);tone('sawtooth',open?90:170,open?170:80,.22,.1);if(!open)hit('lowpass',350,.1,1,.17)}), // journey entries
-    orb:play(()=>{tone('triangle',1250,1300,.1,.3);tone('triangle',1875,1960,.18,.22,.07)}),                       // experience orb: outbound links
-    level:play(()=>[523,659,784,1047].forEach((f,i)=>tone('square',f,f,.22,.11,i*.09)))                            // level up: résumé
-  };
-  return api;
-})();
-
 /* ---------- chrome: progress, nav, menu ---------- */
-const prog=$('#prog'),navA=$$('#nav a');let tick=0;
-const upd=()=>{tick=0;prog.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`};
-addEventListener('scroll',()=>{tick||(tick=requestAnimationFrame(upd))},{passive:true});
-const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-$$('[data-sec]').forEach(el=>secIO.observe(el));upd();
+const prog=$('#prog'),navA=$$('#nav a'),secs=$$('[data-sec]');let tick=0;
+const upd=()=>{
+  tick=0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  prog.style.transform=`scaleX(${Math.min(1,scrollY/max)})`;
+  let cur=secs[0];for(const el of secs)if(el.getBoundingClientRect().top<=innerHeight*.45)cur=el;
+  if(scrollY>=max-2)cur=secs[secs.length-1];          // the last section may be too short to reach the middle
+  navA.forEach(a=>a.classList.toggle('on',a.dataset.s===cur.id));
+};
+const queue=()=>{tick||(tick=requestAnimationFrame(upd))};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);upd();
 /* in-page links scroll without writing #section into the address bar */
 const cleanURL=()=>history.replaceState(null,'',location.pathname+location.search);
 document.addEventListener('click',e=>{
@@ -468,19 +430,8 @@ if(location.hash)addEventListener('load',()=>setTimeout(cleanURL,400));   // som
 const setMenu=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>setMenu(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))setMenu(false)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#nav'))setMenu(false)});   // tapping plain page areas sends no click on touch screens
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-
-/* sound toggle + which action makes which sound */
-const snd=$('#snd');
-const paintSnd=()=>{snd.setAttribute('aria-pressed',sfx.on);$('span',snd).textContent=sfx.on?'Sound on':'Sound off'};
-snd.onclick=()=>{sfx.set(!sfx.on);paintSnd();if(sfx.on){sfx.orb();if(scrollY<innerHeight*.5)$('#nameSlot').click()}};   // turning it on replays the drop so you hear it
-paintSnd();
-['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>sfx.unlock(),{once:true,passive:true}));
-document.addEventListener('click',e=>{
-  if(e.target.closest('.cv'))sfx.level();
-  else if(e.target.closest('.links a,.btn'))sfx.orb();
-  else if(e.target.closest('.nav a,.logo,#menu,.qn button'))sfx.wood();
-});
 
 /* spotlight follows a mouse (skipped for touch) */
 $$('.cap-grid>div,.detail,.quote,.term').forEach(el=>{
@@ -492,18 +443,82 @@ $$('.cap-grid>div,.detail,.quote,.term').forEach(el=>{
 /* ---------- reveal ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
-/* ---------- hero: falling balls → name ---------- */
+/* ---------- hero: falling balls → name ----------
+   Every ball is its own object: own gravity, bounce, drop time, path, spring and reaction to the cursor. */
 (function(){
   const hero=$('#home'),c=$('#ballCanvas'),slot=$('#nameSlot'),x=c.getContext('2d');
-  let P=[],W=0,H=0,dpr=1,ox=0,oy=0,sw=0,sh=0,lastW=0,m={x:-999,y:-999},t0=0,last=0,running=false,fresh=false,onscreen=true,R=2.3;
-  const G=.6;
-  const near=()=>m.x>ox-100&&m.x<ox+sw+100&&m.y>oy-100&&m.y<oy+sh+100;
-  function build(){
-    W=hero.clientWidth;H=hero.clientHeight;lastW=W;
+  const sprite=document.createElement('canvas');
+  let balls=[],W=0,H=0,dpr=1,ox=0,oy=0,sw=0,sh=0,lastW=0,m={x:-999,y:-999},last=0,running=false,onscreen=true,R=2.3;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+
+  class Ball{
+    constructor(hx,hy,order){
+      this.hx=hx;this.hy=hy;
+      this.r=R*rnd(.9,1.08);
+      this.g=rnd(.4,.8);                 // its own gravity
+      this.bounce=rnd(.28,.58);          // its own springiness
+      this.k=rnd(.02,.06);               // pull back home
+      this.damp=rnd(.78,.86);
+      this.weight=rnd(.6,1.6);           // how hard the cursor can throw it
+      this.wait=order*250+rnd(0,1500);   // its own drop time (ms)
+      this.x=hx+rnd(-.5,.5)*Math.min(320,W*.28);this.y=-rnd(10,H*.45);
+      this.vx=(hx-this.x)/Math.sqrt(2*(hy-this.y)/this.g);this.vy=0;   // its own arc to its own spot
+      this.state='wait';this.free=0;
+    }
+    push(mx,my){
+      const dx=this.x-mx,dy=this.y-my,d2=dx*dx+dy*dy;
+      if(d2>6400||this.state==='wait'||this.state==='fall')return;
+      const d=Math.sqrt(d2)||1,f=(1-d/80)*5*this.weight;
+      this.vx+=dx/d*f+rnd(-.5,.5);this.vy+=dy/d*f-rnd(0,1);
+      this.state='free';this.free=rnd(8,40);
+    }
+    step(dt){                            // returns true while it is still moving
+      switch(this.state){
+        case 'rest':return false;
+        case 'wait':this.wait-=dt*16.667;if(this.wait<=0)this.state='fall';return true;
+        case 'fall':
+          this.vy+=this.g*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;
+          if(this.y>=this.hy){
+            this.y=this.hy;this.vy=-this.vy*this.bounce;
+            if(this.vy>-1.4){this.state='home';this.vy=0}
+            else this.vx=(this.hx-this.x)/Math.max(6,-2*this.vy/this.g);   // next hop lands closer
+          }
+          return true;
+        case 'free':                     // thrown by the cursor: flies on its own before coming back
+          this.vy+=this.g*.35*dt;this.vx*=Math.pow(.96,dt);this.vy*=Math.pow(.96,dt);
+          this.x+=this.vx*dt;this.y+=this.vy*dt;
+          if(this.y>H-this.r){this.y=H-this.r;this.vy*=-this.bounce}
+          if((this.free-=dt)<=0)this.state='home';
+          return true;
+        default:{                        // home: its own spring
+          const damp=Math.pow(this.damp,dt);
+          this.vx=(this.vx+(this.hx-this.x)*this.k*dt)*damp;this.vy=(this.vy+(this.hy-this.y)*this.k*dt)*damp;
+          this.x+=this.vx*dt;this.y+=this.vy*dt;
+          if(Math.abs(this.vx)+Math.abs(this.vy)+Math.abs(this.hx-this.x)+Math.abs(this.hy-this.y)<.08){
+            this.x=this.hx;this.y=this.hy;this.vx=this.vy=0;this.state='rest';return false}
+          return true;
+        }
+      }
+    }
+  }
+
+  function sizeCanvas(){
+    W=hero.clientWidth;H=hero.clientHeight;
     dpr=Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/(W*H))));      // cap canvas pixels on huge screens
     c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function measureSlot(){
     const hr=hero.getBoundingClientRect(),sr=slot.getBoundingClientRect();
-    ox=sr.left-hr.left;oy=sr.top-hr.top;sw=sr.width;sh=sr.height;
+    return{x:sr.left-hr.left,y:sr.top-hr.top,w:sr.width,h:sr.height};
+  }
+  function makeSprite(){                 // one crisp dot, stamped per ball: cheaper and smoother than thousands of paths
+    const size=Math.max(8,Math.ceil(R*2.4*dpr));sprite.width=sprite.height=size;
+    const g=sprite.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(size/2,size/2,size/2-.5,0,6.2832);g.fill();
+  }
+  function build(){
+    if(!hero.clientWidth)return;
+    sizeCanvas();lastW=W;
+    const s=measureSlot();ox=s.x;oy=s.y;sw=s.w;sh=s.h;
     const o=document.createElement('canvas');o.width=Math.ceil(sw);o.height=Math.ceil(sh);const g=o.getContext('2d');
     const small=sw<700,lines=small?['SHRI','HARSAN M']:['SHRI HARSAN M'];
     const face='700 100px "Space Grotesk",system-ui,sans-serif';g.font=face;
@@ -511,50 +526,39 @@ $$('.rv').forEach(el=>io.observe(el));
     const fs=Math.min(100*sw*.94/widest,sh/lines.length*.95);
     g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=face.replace('100px',fs+'px');
     lines.forEach((l,i)=>g.fillText(l,sw/2,sh*(i+.5)/lines.length));
-    const step=Math.max(3.6,fs/22);R=step*.44;
-    const d=g.getImageData(0,0,o.width,o.height).data;P=[];
-    for(let j=0;j<sh;j+=step)for(let i=0;i<sw;i+=step)if(d[((j|0)*o.width+(i|0))*4+3]>128)
-      P.push({hx:ox+i,hy:oy+j,x:ox+i+(Math.random()-.5)*8,y:-20-Math.random()*H*.3,vx:0,vy:0,dl:(1-j/sh)*1100+Math.random()*400,st:0});
-    fresh=true;                                  // the clock starts at the first drawn frame, so the drop is always seen
+    const step=Math.max(3.6,fs/22);R=step*.45;makeSprite();
+    const d=g.getImageData(0,0,o.width,o.height).data;balls=[];
+    for(let j=0;j<sh;j+=step)for(let i=0;i<sw;i+=step)
+      if(d[((j|0)*o.width+(i|0))*4+3]>128)balls.push(new Ball(ox+i,oy+j,1-j/sh));
+    last=0;
   }
   function frame(now){
-    const dt=Math.min(3,Math.max(.25,(now-last)/16.667||1));last=now;
-    if(fresh){t0=now;fresh=false}
-    const el=now-t0,damp=Math.pow(.8,dt),isNear=near();let busy=el<2600||isNear;
-    x.clearRect(0,0,W,H);x.fillStyle='#fff';x.beginPath();
-    for(const p of P){
-      if(p.st===0){ if(el<p.dl){busy=true;continue} p.st=1 }
-      if(p.st===1){
-        busy=true;p.vy+=G*dt;p.y+=p.vy*dt;p.x+=p.vx*dt;
-        if(p.y>=p.hy){if(p.vy>6)sfx.pop();p.y=p.hy;p.vy*=-.38;p.vx=(Math.random()-.5)*1.2;if(Math.abs(p.vy)<1.4){p.st=2;p.vy=0;p.vx=0}}
-      }else{
-        if(isNear){const dx=p.x-m.x,dy=p.y-m.y,d2=dx*dx+dy*dy;
-          if(d2<10000){const f=(1-Math.sqrt(d2)/100)*6*dt,a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}}
-        p.vx+=(p.hx-p.x)*.07*dt;p.vy+=(p.hy-p.y)*.07*dt;p.vx*=damp;p.vy*=damp;p.x+=p.vx*dt;p.y+=p.vy*dt;
-        if(Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.hx-p.x)+Math.abs(p.hy-p.y)>.05)busy=true;
-      }
-      x.moveTo(p.x+R,p.y);x.arc(p.x,p.y,R,0,6.2832);
+    const dt=last?Math.min(2.5,(now-last)/16.667):1;last=now;
+    const near=m.x>ox-90&&m.x<ox+sw+90&&m.y>oy-90&&m.y<oy+sh+90;
+    let moving=false;
+    x.clearRect(0,0,W,H);
+    for(const b of balls){
+      if(near)b.push(m.x,m.y);
+      if(b.step(dt))moving=true;
+      if(b.state!=='wait')x.drawImage(sprite,b.x-b.r,b.y-b.r,b.r*2,b.r*2);
     }
-    x.fill();
-    if(busy&&onscreen&&!document.hidden)requestAnimationFrame(frame);else running=false;   // sleeps when nothing moves
+    if(moving&&onscreen&&!document.hidden)requestAnimationFrame(frame);else running=false;   // sleeps when nothing moves, even with the cursor parked nearby
   }
-  const start=()=>{if(!running&&onscreen){running=true;last=performance.now();requestAnimationFrame(frame)}};
-  const pos=e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;if(near())start()};
-  hero.addEventListener('pointermove',pos);hero.addEventListener('pointerdown',pos);
-  hero.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+  const start=()=>{if(!running&&onscreen){running=true;last=0;requestAnimationFrame(frame)}};
+  const point=e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;start()};
+  const away=()=>{m.x=m.y=-999};
+  hero.addEventListener('pointermove',point,{passive:true});hero.addEventListener('pointerdown',point,{passive:true});
+  hero.addEventListener('pointerleave',away);hero.addEventListener('pointercancel',away);
+  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')away()});          // a lifted finger stops pushing
   slot.addEventListener('click',()=>{build();start()});                       // click the name = drop again
-  function relayout(){                      // height-only change (mobile address bar): keep the balls, move them with the layout
-    const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;
-    const hr=hero.getBoundingClientRect(),sr=slot.getBoundingClientRect(),nx=sr.left-hr.left,ny=sr.top-hr.top;
-    const dx=nx-ox,dy=ny-oy;W=w;H=h;
-    dpr=Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/(W*H))));
-    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
-    for(const p of P){p.hx+=dx;p.hy+=dy;p.x+=dx;p.y+=dy}
-    ox=nx;oy=ny;
+  function relayout(){                   // height-only change (mobile address bar): keep the balls, move them with the layout
+    sizeCanvas();makeSprite();
+    const s=measureSlot(),dx=s.x-ox,dy=s.y-oy;ox=s.x;oy=s.y;
+    for(const b of balls){b.hx+=dx;b.hy+=dy;b.x+=dx;b.y+=dy}
   }
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(hero.clientWidth!==lastW)build();else relayout();start()},150)});
   document.addEventListener('visibilitychange',()=>!document.hidden&&start());
-  new IntersectionObserver(es=>{onscreen=es[0].isIntersecting;if(onscreen)start()}).observe(hero);
+  new IntersectionObserver(es=>{onscreen=es[es.length-1].isIntersecting;if(onscreen)start()}).observe(hero);
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();start()});
 })();
 
@@ -583,7 +587,6 @@ $$('.rv').forEach(el=>io.observe(el));
     const b=e.target.closest('button');if(!b)return;const c=b.parentElement,o=!c.classList.contains('open');
     $$('.c',log).forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});
     if(o){c.classList.add('open');b.setAttribute('aria-expanded',true)}
-    sfx.chest(o);
   });
 })();
 
@@ -622,13 +625,15 @@ if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').i
       e.style.opacity=Math.max(0,1-a*.28);e.style.zIndex=100-Math.round(a*10);e.style.pointerEvents=a>2.6?'none':'auto';
       e.classList.toggle('cur',i===cur);e.setAttribute('aria-selected',i===cur);
     });
-    if(cur!==shown){if(shown>=0)sfx.stone();shown=cur;detail(cur)}
+    if(cur!==shown){shown=cur;detail(cur)}
     $('#cnt').textContent=`${String(cur+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
   }
-  function loop(){
-    pos+=(target-pos)*(reduce?1:.14);
+  let then=0;
+  function loop(now){
+    const dt=then?Math.min(3,(now-then)/16.667):1;then=now;        // same glide on 60, 120 and 144Hz
+    pos+=(target-pos)*(reduce?1:1-Math.pow(.86,dt));
     if(Math.abs(target-pos)<.001)pos=target;
-    render();raf=(pos!==target||drag)?requestAnimationFrame(loop):0;
+    render();if(pos!==target||drag)raf=requestAnimationFrame(loop);else raf=then=0;
   }
   const go=n=>{target=Math.max(0,Math.min(N-1,Math.round(n)));if(!raf)raf=requestAnimationFrame(loop)};
   st.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,p:target,id:e.pointerId};moved=0;st.classList.add('drag')});
@@ -640,7 +645,8 @@ if(reduce){const row=skills.map(s=>`<span>${esc(s)}</span>`).join('');$('#m1').i
   addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);   // cancel = the browser took the swipe to scroll
   st.addEventListener('click',e=>{
     const b=e.target.closest('.pg');if(!b||moved>6)return;
-    go(+b.dataset.i);
+    const i=+b.dataset.i;
+    if(i===Math.round(target))det.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});else go(i);   // front card = show its details
   });
   st.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight')go(target+1);else if(e.key==='ArrowLeft')go(target-1);
